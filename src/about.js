@@ -6,6 +6,7 @@ const loadAboutPage = () => {
     content.appendChild(heading);
 
     const story = document.createElement("div");
+    story.classList.add("about-block");
     story.innerHTML = `
     <h2>How It Started</h2>
     <p>Gully Bites started in 2019 from a small handcart outside Yeshwanthpur metro station. 
@@ -16,6 +17,7 @@ const loadAboutPage = () => {
     `
 
     const values = document.createElement("div");
+    values.classList.add("about-block");
     values.innerHTML = `
     <h2>What We Care About</h2>
     <p><strong>No reheating.</strong> Everything is cooked fresh when you order it.</p>
@@ -25,6 +27,7 @@ const loadAboutPage = () => {
     `
 
     const visit = document.createElement("div");
+    visit.classList.add("about-block");
     visit.innerHTML = `
     <h2>Come Find Us</h2>
     <p>123 Old Town Road, Yeshwanthpur, Bengaluru — 560022</p>
