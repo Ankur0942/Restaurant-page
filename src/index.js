@@ -30,3 +30,6 @@ aboutBtn.addEventListener("click", () => {
     content.innerHTML = "";
     loadAboutPage();
 });
+
+homeBtn.classList.add("active");
+loadHomePage();
