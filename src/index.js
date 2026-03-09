@@ -1,3 +1,17 @@
 import loadHomePage from "./home.js";
+import loadMenuPage from "./menu.js";
 
-loadHomePage();
+const content = document.getElementById("content");
+const homeBtn = document.getElementById("home");
+const menuBtn = document.getElementById("menu");
+const aboutBtn = document.getElementById("about");
+
+homeBtn.addEventListener("click", (e) => {
+    content.innerHTML = "";
+    loadHomePage();
+});
+
+menuBtn.addEventListener("click", () => {
+    content.innerHTML = "";
+    loadMenuPage();
+});
