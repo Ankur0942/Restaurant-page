@@ -1,64 +1,73 @@
 const loadMenuPage = () => {
     const content = document.getElementById("content");
+
     const heading = document.createElement("h1");
-    const beverages = document.createElement("div");
-    const sides = document.createElement("div");
-    const mainDishes = document.createElement("div");
+    heading.textContent = "Our Menu";
+    content.appendChild(heading);
 
-    heading.textContent = "Menu";
-
-    //push "menus" to content
-    beverages.innerHTML = `
-    <h2>Beverages</h2>
+    const snacks = document.createElement("div");
+    snacks.innerHTML = `
+    <h2>Snacks</h2>
     <div class="cards">
-    <h3>Honey Tea</h3>
-    <p>A warm, sweet tea made with the highest quality honey and a bit of lemon to start your day off right!</p>
-    <div class="prices">$2</div>
+        <h3>Aloo Tikki Chaat</h3>
+        <p>Crispy potato patties topped with chole, chutneys and sev. A Gully Bites classic.</p>
+        <p class="price">₹60</p>
     </div>
     <div class="cards">
-    <h3>Beary Tea</h3>
-    <p>A comforting, almost filling, tea that is infused with the flavors of several kinds of berries. Best served cold, but can be served hot on request.</p>
-    <div class="prices">$3</div>
+        <h3>Samosa (2 pcs)</h3>
+        <p>Hand-folded and fried fresh every morning. Comes with green chutney and imli.</p>
+        <p class="price">₹40</p>
+    </div>
+    <div class="cards">
+        <h3>Bhel Puri</h3>
+        <p>Puffed rice tossed with onions, tomatoes, raw mango and our house tamarind chutney.</p>
+        <p class="price">₹50</p>
     </div>
     `
 
-    sides.innerHTML = `
-    <h2>Sides</h2>
+    const mains = document.createElement("div");
+    mains.innerHTML = `
+    <h2>Mains</h2>
     <div class="cards">
-    <h3>Toast and Jam</h3>
-    <p>A slice of toast, your choice of bread, and our homemade blackberry or raspberry jam.</p>
-    <div class="prices">$1</div>
+        <h3>Pav Bhaji</h3>
+        <p>Thick spiced vegetable mash served with two buttered pavs. Topped with raw onion and a squeeze of lime.</p>
+        <p class="price">₹90</p>
     </div>
     <div class="cards">
-    <h3>Fresh Fruit</h3>
-    <p>A small bowl of fresh fruit, whatever we find at the market for the day.</p>
-    <div class="prices">$3</div>
-    </div>
-    `
-
-    mainDishes.innerHTML = `
-    <h2>Main Dishes</h2>
-    <div class="cards">
-    <h3>Pancakes</h3>
-    <p>A stack of homemade buttermilk pancakes, served with our locally sourced maple syrup.</p>
-    <div class="prices">$4</div>
+        <h3>Egg Kathi Roll</h3>
+        <p>Rumali roti rolled with a fried egg, onions, green chutney and a sprinkle of chaat masala.</p>
+        <p class="price">₹80</p>
     </div>
     <div class="cards">
-    <h3>French Toast</h3>
-    <p>Two slices of the best french toast you will ever eat, served with our locally sourced maple syrup.</p>
-    <div class="prices">$5</div>
-    </div>
-    <div class="cards">
-    <h3>Beary Bowl</h3>
-    <p>Get a big ole bowl of our berries! Side of honey is $1 extra.</p>
-    <div class="prices">$7</div>
+        <h3>Chole Bhature</h3>
+        <p>Puffy deep-fried bhature with a bowl of spicy Punjabi chole. Heavy, filling, worth it.</p>
+        <p class="price">₹110</p>
     </div>
     `
 
-    //append
-    content.appendChild(beverages);
-    content.appendChild(sides);
-    content.appendChild(mainDishes);
+    const drinks = document.createElement("div");
+    drinks.innerHTML = `
+    <h2>Drinks</h2>
+    <div class="cards">
+        <h3>Cutting Chai</h3>
+        <p>Half a cup of strong ginger tea, the way it's meant to be had. Refill for ₹10.</p>
+        <p class="price">₹20</p>
+    </div>
+    <div class="cards">
+        <h3>Nimbu Pani</h3>
+        <p>Fresh lime, cold water, kala namak. Simple and sharp — best thing on a hot Bengaluru afternoon.</p>
+        <p class="price">₹30</p>
+    </div>
+    <div class="cards">
+        <h3>Sweet Lassi</h3>
+        <p>Thick curd blended with sugar and a pinch of cardamom. Comes in a clay cup.</p>
+        <p class="price">₹50</p>
+    </div>
+    `
+
+    content.appendChild(snacks);
+    content.appendChild(mains);
+    content.appendChild(drinks);
 };
 
 export default loadMenuPage;

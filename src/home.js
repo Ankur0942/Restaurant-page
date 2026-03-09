@@ -27,6 +27,6 @@ const loadHomePage = () => {
     content.appendChild(tagline);
     content.appendChild(workingHours);
     content.appendChild(address);
-};
+}
 
 export default loadHomePage;
