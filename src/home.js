@@ -10,7 +10,7 @@ const loadHomePage = () => {
     tagline.textContent = "Real Street. Real Taste. The atmosphere and customer service make you feel like you are dieting in Street food! This is exactly the kind of place that I like to return to again and again."
 
     workingHours.innerHTML = `
-    <h2>Hours</h2>
+    <h3>Hours</h3>
     <div class="hours">
     <p>Sunday: 8am - 8pm</p>
     <p>Monday: 6am - 6pm</p>
@@ -27,6 +27,6 @@ const loadHomePage = () => {
     content.appendChild(tagline);
     content.appendChild(workingHours);
     content.appendChild(address);
-}
+};
 
 export default loadHomePage;
