@@ -1,1 +1,3 @@
-alert("Hi");
+import loadHomePage from "./home.js";
+
+loadHomePage();
