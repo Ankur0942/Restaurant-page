@@ -1,3 +1,237 @@
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Kalam:wght@400;700&family=DM+Sans:wght@400;500&display=swap');
+
+/*Variables*/
+:root {
+  --bg:        #0f0c07;
+  --surface:   #1a1508;
+  --card:      #221c0a;
+  --border:    #3a2e10;
+  --saffron:   #f5a623;
+  --chilli:    #e8401c;
+  --cream:     #f5ecd7;
+  --muted:     #9e8f72;
+  --radius:    6px;
+}
+
+/*Reset*/
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
 body {
-    background-color: rebeccapurple;
+  background-color: var(--bg);
+  color: var(--cream);
+  font-family: 'DM Sans', sans-serif;
+  min-height: 100vh;
+
+  /* subtle noise texture feel */
+  background-image:
+    radial-gradient(ellipse 80% 50% at 50% -10%, #2a1f0022 0%, transparent 70%);
+}
+
+/*Header & Nav*/
+header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: var(--surface);
+  border-bottom: 2px solid var(--border);
+  padding: 0 2rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  height: 64px;
+}
+
+header::before {
+  content: "🌶 GULLY BITES";
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.5rem;
+  letter-spacing: 0.12em;
+  color: var(--saffron);
+  white-space: nowrap;
+  margin-right: auto;
+}
+
+nav {
+  display: flex;
+  gap: 0.5rem;
+}
+
+nav button {
+  background: transparent;
+  border: 1.5px solid var(--border);
+  color: var(--muted);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 0.45rem 1.1rem;
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+nav button:hover {
+  border-color: var(--saffron);
+  color: var(--saffron);
+  background: #f5a62310;
+}
+
+nav button.active {
+  background: var(--saffron);
+  border-color: var(--saffron);
+  color: var(--bg);
+  font-weight: 700;
+}
+
+/*Content wrapper*/
+#content {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 3rem 1.5rem 5rem;
+  animation: fadeUp 0.3s ease both;
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(14px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/*Headings*/
+h1 {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(3rem, 8vw, 5.5rem);
+  line-height: 0.95;
+  letter-spacing: 0.04em;
+  color: var(--cream);
+  margin-bottom: 1.5rem;
+}
+
+h1 span.accent {
+  color: var(--saffron);
+}
+
+h2 {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.6rem;
+  letter-spacing: 0.1em;
+  color: var(--saffron);
+  margin: 2.5rem 0 1rem;
+  padding-bottom: 0.4rem;
+  border-bottom: 1px solid var(--border);
+}
+
+h3 {
+  font-family: 'Kalam', cursive;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--cream);
+  margin-bottom: 0.3rem;
+}
+
+p {
+  color: var(--muted);
+  line-height: 1.65;
+  font-size: 0.95rem;
+  margin-bottom: 0.5rem;
+}
+
+/*Home page specific*/
+.home-tagline {
+  font-size: clamp(0.95rem, 2vw, 1.1rem);
+  color: var(--muted);
+  max-width: 520px;
+  line-height: 1.7;
+  margin-bottom: 2rem;
+}
+
+.home-strip {
+  display: flex;
+  gap: 2rem;
+  margin-top: 2.5rem;
+  flex-wrap: wrap;
+}
+
+.home-strip div {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.2rem 1.5rem;
+  flex: 1;
+  min-width: 180px;
+}
+
+.home-strip div h3 {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--saffron);
+  margin-bottom: 0.4rem;
+}
+
+.home-strip div p {
+  font-size: 0.9rem;
+  color: var(--cream);
+  margin: 0;
+}
+
+/*Menu cards*/
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 1rem;
+  margin-bottom: 0.5rem;
+}
+
+.cards {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.2rem;
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.cards:hover {
+  border-color: var(--saffron);
+  transform: translateY(-2px);
+}
+
+.price {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.1rem;
+  letter-spacing: 0.08em;
+  color: var(--chilli);
+  margin-top: 0.5rem;
+  margin-bottom: 0 !important;
+}
+
+/*About page*/
+.about-block {
+  background: var(--card);
+  border-left: 3px solid var(--saffron);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  padding: 1.4rem 1.6rem;
+  margin-bottom: 1rem;
+}
+
+.about-block p {
+  margin-bottom: 0.8rem;
+}
+
+.about-block p:last-child {
+  margin-bottom: 0;
+}
+
+strong {
+  color: var(--cream);
+  font-weight: 600;
+}
+
+/*Responsive*/
+@media (max-width: 600px) {
+  header { padding: 0 1rem; }
+  header::before { font-size: 1.1rem; }
+  nav button { padding: 0.4rem 0.7rem; font-size: 0.78rem; }
+  #content { padding: 2rem 1rem 4rem; }
 }
